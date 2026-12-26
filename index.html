@@ -8,7 +8,7 @@
 <body><form id="f" hidden><label for="p">비밀번호</label><input id="p" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="b">들어가기</button><p id="m" role="status"></p></form>
 <script>{
   const $ = i => document.getElementById(i), KEY = 'getmaeul-key'; let data = null;
-  const file = async () => data || (data = new Uint8Array(await (await fetch('game.bin')).arrayBuffer()));
+  const file = async () => data || (data = new Uint8Array(await (await fetch('game.bin', { cache: 'no-cache' })).arrayBuffer()));
   // 비밀번호는 저장하지 않고, 풀어 낸 열쇠만 이 기기에 남긴다
   const open_ = async raw => { const d = await file(), k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(16, 28) }, k, d.slice(28)); return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
   const show = html => { document.open(); document.write(html); document.close(); };
